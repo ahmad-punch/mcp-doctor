@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: "22"
       - name: Install mcp-doctor
-        run: pip install mcp-doctor
+        run: pip install git+https://github.com/ahmad-punch/mcp-doctor
       - name: Check MCP server
         run: mcp-doctor check --stdio {command} --smoke --fail-on {fail_on}
 """
