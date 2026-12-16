@@ -3,6 +3,11 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Fixed
+- Install from GitHub (`pip install git+https://github.com/ahmad-punch/mcp-doctor`) in the README and in the workflow that `init-ci` writes. The PyPI package of the same name is unrelated.
+
 ## [0.2.0] - 2026-11-11
 
 ### Added

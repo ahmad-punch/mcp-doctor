@@ -67,8 +67,10 @@ An MCP server can pass its own unit tests and still be hard for a model to use: 
 ## Install
 
 ```bash
-pip install mcp-doctor        # or: pipx install mcp-doctor
+pip install git+https://github.com/ahmad-punch/mcp-doctor        # or: pipx install git+https://github.com/ahmad-punch/mcp-doctor
 ```
+
+Install from GitHub: the PyPI package named `mcp-doctor` is an unrelated project by another author.
 
 From a clone (Python 3.10+):
 
@@ -144,6 +146,8 @@ error: mcp-doctor.toml: rules.severity.T002 must be one of "error", "warning", "
 
 Upload it with `github/codeql-action/upload-sarif` and findings appear as code-scanning alerts and pull-request annotations:
 
+The workflow installs from GitHub, not PyPI: the PyPI package named `mcp-doctor` is an unrelated project.
+
 ```yaml
 name: mcp-doctor
 
@@ -164,7 +168,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install mcp-doctor
-        run: pip install mcp-doctor
+        run: pip install git+https://github.com/ahmad-punch/mcp-doctor
       - name: Check MCP server
         run: mcp-doctor check --stdio "python server.py" --smoke --format sarif --fail-on never > mcp-doctor.sarif
       - name: Upload to code scanning
